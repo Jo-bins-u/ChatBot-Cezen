@@ -1,0 +1,464 @@
+---
+
+---
+
+<div
+    id="collectchat-widget"
+    class="fixed bottom-6 right-6 z-50 font-['Inter',sans-serif]"
+>
+    <!-- Chat Window (Hidden by default) -->
+    <div
+        id="chatbot-window"
+        class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-white/40 backdrop-blur-xl border border-white/50 rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.3)] overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] origin-bottom-right transform scale-90 translate-y-4 opacity-0"
+    >
+        <!-- Header -->
+        <div class="flex justify-end items-center px-4 py-3 pb-0">
+            <div class="flex gap-4 text-gray-500">
+                <button
+                    class="hover:text-gray-800 transition-colors"
+                    aria-label="Reload chat"
+                >
+                    <i class="fa-solid fa-arrow-rotate-right text-sm"></i>
+                </button>
+                <button
+                    id="chatbot-close-btn"
+                    class="hover:text-gray-800 transition-colors"
+                    aria-label="Close chat"
+                >
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Body -->
+        <div
+            id="chatbot-messages"
+            class="p-5 overflow-y-auto max-h-[400px] min-h-[300px] flex flex-col gap-4"
+        >
+            <!-- Initial Message -->
+            <div class="flex gap-3">
+                <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center text-white flex-shrink-0 shadow-[0_4px_10px_rgba(20,184,166,0.3)] mt-1"
+                >
+                    <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        stroke-width="2"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"></path>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12 2v20z"></path>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M20 6.5L4 15.5"></path>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M4 6.5l16 9"></path>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <div
+                        class="bg-white/60 backdrop-blur-md border border-white/60 text-gray-800 rounded-2xl p-4 text-sm leading-relaxed rounded-tl-sm shadow-sm mb-3"
+                    >
+                        Hello there, Greetings from Cezen Technologies Pvt Ltd.
+                        We can assist you here.!!
+                    </div>
+                    <div
+                        class="bg-white/60 backdrop-blur-md border border-white/60 text-gray-800 rounded-2xl p-4 text-sm shadow-sm"
+                        id="initial-options"
+                    >
+                        <p class="mb-4 font-medium">
+                            Please select the type inquiry!
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button
+                                class="chatbot-option-btn flex items-center gap-2 border border-[#14b8a6] text-[#14b8a6] px-4 py-1.5 rounded-full hover:bg-teal-50 transition-colors bg-white font-medium"
+                                data-value="Sales"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-gray-200"
+                                ></span> Sales
+                            </button>
+                            <button
+                                class="chatbot-option-btn flex items-center gap-2 border border-[#14b8a6] text-[#14b8a6] px-4 py-1.5 rounded-full hover:bg-teal-50 transition-colors bg-white font-medium"
+                                data-value="Technical"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-gray-200"
+                                ></span> Technical
+                            </button>
+                            <button
+                                class="chatbot-option-btn flex items-center gap-2 border border-[#14b8a6] text-[#14b8a6] px-4 py-1.5 rounded-full hover:bg-teal-50 transition-colors bg-white font-medium"
+                                data-value="General Query"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-gray-200"
+                                ></span> General Query
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator (Hidden) -->
+        <div
+            id="chatbot-typing"
+            class="hidden px-5 py-2 flex items-center gap-2"
+        >
+            <div
+                class="flex gap-1 bg-white/60 backdrop-blur-md p-2.5 rounded-2xl border border-white/60 shadow-sm"
+            >
+                <span
+                    class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
+                ></span>
+                <span
+                    class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"
+                ></span>
+                <span
+                    class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce [animation-delay:0.4s]"
+                ></span>
+            </div>
+        </div>
+
+        <!-- Input Footer (Island) -->
+        <div class="p-4 pt-2 pb-5 bg-transparent relative z-10 w-full">
+            <form
+                id="chatbot-form"
+                class="flex items-end gap-2 bg-white/80 backdrop-blur-2xl border border-white/60 p-2 rounded-3xl shadow-[0_8px_30px_-5px_rgba(0,0,0,0.15)] focus-within:shadow-[0_8px_30px_-5px_rgba(20,184,166,0.2)] focus-within:border-teal-300/60 transition-all"
+            >
+                <div class="flex-1 px-3 py-1">
+                    <textarea
+                        id="chatbot-input"
+                        placeholder="Type a message..."
+                        class="w-full bg-transparent border-none focus:ring-0 text-sm py-1 resize-none max-h-32 text-gray-700 outline-none"
+                        rows="1"
+                        required></textarea>
+                </div>
+                <button
+                    type="submit"
+                    id="chatbot-send-btn"
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-[#14b8a6] to-[#0d9488] text-white flex items-center justify-center hover:scale-105 hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+                >
+                    <svg
+                        class="w-5 h-5 -rotate-45"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Branding Footer -->
+        <div
+            class="text-center pb-3 text-[11px] text-gray-400 font-medium flex items-center justify-center gap-1 bg-transparent"
+        >
+            Chat <span class="text-yellow-400 text-sm">⚡</span> by Collectchat
+        </div>
+    </div>
+
+    <!-- Floating Button -->
+    <button
+        id="chatbot-toggle-btn"
+        class="w-16 h-16 rounded-full bg-gradient-to-br from-[#14b8a6] to-[#0f766e] shadow-[0_8px_30px_rgba(20,184,166,0.4)] flex items-center justify-center text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 ease-out relative group border-[3px] border-white focus:outline-none"
+    >
+        <svg
+            class="w-8 h-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20"
+            ></path>
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20 6.5L4 15.5"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5l16 9"
+            ></path>
+        </svg>
+        <span
+            class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"
+        ></span>
+    </button>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggleBtn = document.getElementById("chatbot-toggle-btn");
+        const closeBtn = document.getElementById("chatbot-close-btn");
+        const chatWindow = document.getElementById("chatbot-window");
+        const chatForm = document.getElementById("chatbot-form");
+        const chatInput = document.getElementById("chatbot-input");
+        const messagesContainer = document.getElementById("chatbot-messages");
+        const typingIndicator = document.getElementById("chatbot-typing");
+        const sendBtn = document.getElementById("chatbot-send-btn");
+
+        let chatHistory = [];
+
+        function openChat() {
+            chatWindow.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                chatWindow.classList.remove(
+                    "scale-90",
+                    "translate-y-4",
+                    "opacity-0",
+                );
+                chatWindow.classList.add(
+                    "scale-100",
+                    "translate-y-0",
+                    "opacity-100",
+                );
+            });
+        }
+
+        function closeChat() {
+            chatWindow.classList.remove(
+                "scale-100",
+                "translate-y-0",
+                "opacity-100",
+            );
+            chatWindow.classList.add("scale-90", "translate-y-4", "opacity-0");
+            setTimeout(() => {
+                chatWindow.classList.add("hidden");
+            }, 300);
+        }
+
+        function scrollToBottom() {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addMessage(role, content) {
+            const isBot = role === "bot";
+            let buttonsHtml = "";
+            let displayContent = content;
+
+            if (isBot && displayContent) {
+                const buttonRegex = /\[BUTTON:\s*(.*?)\]/g;
+                let match;
+                const buttons = [];
+                while ((match = buttonRegex.exec(displayContent)) !== null) {
+                    buttons.push(match[1].trim());
+                }
+
+                if (buttons.length > 0) {
+                    displayContent = displayContent
+                        .replace(/\[BUTTON:\s*(.*?)\]/g, "")
+                        .trim();
+                    buttonsHtml =
+                        `<div class="flex flex-wrap gap-2 mt-3">` +
+                        buttons
+                            .map(
+                                (btn) =>
+                                    `<button class="chatbot-option-btn flex items-center gap-2 border border-[#14b8a6] text-[#14b8a6] px-4 py-1.5 rounded-full hover:bg-teal-50 transition-colors bg-white font-medium" data-value="${btn}"><span class="w-2 h-2 rounded-full bg-gray-200"></span> ${btn}</button>`,
+                            )
+                            .join("") +
+                        `</div>`;
+                }
+            }
+
+            const div = document.createElement("div");
+            div.className = `flex ${isBot ? "justify-start" : "justify-end"} gap-3 mb-1`;
+
+            const contentHtml = isBot
+                ? `<div class="bg-white/60 backdrop-blur-md border border-white/60 text-gray-800 rounded-2xl p-4 text-sm leading-relaxed rounded-tl-sm shadow-sm w-full max-w-[85%]">${formatContent(displayContent)}${buttonsHtml}</div>`
+                : `<div class="bg-gradient-to-br from-[#14b8a6] to-[#0f766e] shadow-md border border-teal-400/30 text-white rounded-2xl p-4 text-sm leading-relaxed rounded-tr-sm max-w-[85%]">${formatContent(displayContent)}</div>`;
+
+            div.innerHTML = isBot
+                ? `
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#14b8a6] to-[#0d9488] flex items-center justify-center text-white flex-shrink-0 shadow-[0_4px_10px_rgba(20,184,166,0.3)] mt-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z" />
+          </svg>
+        </div>
+        ${contentHtml}
+      `
+                : contentHtml;
+
+            messagesContainer.appendChild(div);
+            scrollToBottom();
+        }
+
+        function formatContent(text) {
+            if (!text) return "";
+            return text
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                .replace(
+                    /`(.*?)`/g,
+                    '<code class="bg-gray-100 px-1 rounded">$1</code>',
+                )
+                .replace(/\n/g, "<br>");
+        }
+
+        let inputState = "normal"; // 'normal' | 'awaiting_email' | 'awaiting_name'
+        let userEmail = "";
+        let userName = "";
+
+        async function sendMessage(message, skipUserEcho = false) {
+            if (!skipUserEcho && !message.trim()) return;
+
+            if (!skipUserEcho) {
+                chatHistory.push({ role: "user", content: message });
+                addMessage("user", message);
+            }
+
+            chatInput.value = "";
+            chatInput.style.height = "auto";
+
+            typingIndicator.classList.remove("hidden");
+            sendBtn.disabled = true;
+            scrollToBottom();
+
+            try {
+                const response = await fetch("http://localhost:3000/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        messages: chatHistory,
+                        userEmail,
+                        userName,
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok)
+                    throw new Error(data.error || "Failed to get response");
+
+                const botReply = data.choices[0].message.content;
+                addMessage("bot", botReply);
+                chatHistory.push({ role: "assistant", content: botReply });
+
+                if (
+                    botReply
+                        .toLowerCase()
+                        .includes("please provide your email address")
+                ) {
+                    inputState = "awaiting_email";
+                }
+            } catch (error) {
+                console.error("Chat error:", error);
+                addMessage(
+                    "bot",
+                    "⚠️ Sorry, I am having trouble connecting. Please try again later.",
+                );
+            } finally {
+                typingIndicator.classList.add("hidden");
+                sendBtn.disabled = false;
+                scrollToBottom();
+            }
+        }
+
+        // Auto-resize textarea
+        chatInput.addEventListener("input", function () {
+            this.style.height = "auto";
+            this.style.height = this.scrollHeight + "px";
+        });
+
+        // Handle Option Clicks
+        document.addEventListener("click", (e) => {
+            const btn = e.target.closest(".chatbot-option-btn");
+            if (btn) {
+                const val = btn.getAttribute("data-value");
+                sendMessage(val);
+                // Hide initial options bubble after selection if it exists
+                const optBubble = document.getElementById("initial-options");
+                if (optBubble) optBubble.style.display = "none";
+            }
+        });
+
+        chatForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            if (inputState === "awaiting_email") {
+                const emailMatch = message.match(
+                    /[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+/,
+                );
+                if (!emailMatch) {
+                    addMessage(
+                        "bot",
+                        "⚠️ Please provide a valid email address so I can assist you further.",
+                    );
+                    chatInput.value = "";
+                    return;
+                }
+                userEmail = emailMatch[0];
+                addMessage("user", message);
+                chatHistory.push({ role: "user", content: message });
+                chatInput.value = "";
+
+                typingIndicator.classList.remove("hidden");
+                try {
+                    const res = await fetch(
+                        `http://localhost:3000/api/user/${userEmail}`,
+                    );
+                    const data = await res.json();
+                    if (data.name) {
+                        userName = data.name;
+                        inputState = "normal";
+                        typingIndicator.classList.add("hidden");
+                        sendMessage("", true);
+                        return;
+                    }
+                } catch (err) {
+                    console.error("Failed to fetch user context", err);
+                }
+                typingIndicator.classList.add("hidden");
+
+                inputState = "awaiting_name";
+                setTimeout(() => {
+                    addMessage("bot", "Great! And may I have your full name?");
+                    chatHistory.push({
+                        role: "assistant",
+                        content: "Great! And may I have your full name?",
+                    });
+                }, 300);
+
+                return;
+            } else if (inputState === "awaiting_name") {
+                userName = message;
+                inputState = "normal";
+            }
+
+            sendMessage(message);
+        });
+
+        chatInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.dispatchEvent(new Event("submit"));
+            }
+        });
+
+        if (toggleBtn && closeBtn && chatWindow) {
+            toggleBtn.addEventListener("click", () => {
+                if (chatWindow.classList.contains("hidden")) {
+                    openChat();
+                } else {
+                    closeChat();
+                }
+            });
+            closeBtn.addEventListener("click", closeChat);
+        }
+    });
+</script>

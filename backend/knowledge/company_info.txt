@@ -1,0 +1,12 @@
+# Company Information
+Cezen Technologies Pvt Ltd is a leading cybersecurity firm providing advanced security solutions, penetration testing, and compliance consulting.
+
+# Sales Department
+Contact the sales team for pricing, enterprise licensing, or to request a demo of our customized cybersecurity solutions.
+Sales Email: sales@cezentech.com
+Sales Phone: +91 800-123-4567
+
+# Technical Support
+The technical team handles bug reports, issues with current services, API integrations, and general troubleshooting.
+Support Email: support@cezentech.com
+Support Phone: +91 800-987-6543

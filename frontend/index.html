@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - Secure & Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="icon">✨</span>
+                <h1>Secure AI Assistant</h1>
+            </div>
+            <div class="status">
+                <span class="status-dot"></span>
+                Ready
+            </div>
+        </header>
+
+        <main class="chat-viewport" id="chatViewport">
+            <div class="welcome-screen">
+                <div class="welcome-icon">🤖</div>
+                <h2>How can I help you today?</h2>
+                <p>Fast, secure, and ready to answer your questions.</p>
+            </div>
+            <!-- Messages will be injected here -->
+            <div id="messagesList" class="messages-list"></div>
+            
+            <div id="typingIndicator" class="typing-indicator hidden">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <form id="chatForm" class="chat-form">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Type a message..." 
+                        rows="1" 
+                        required
+                    ></textarea>
+                </div>
+                <button type="submit" id="sendBtn" class="send-button" title="Send message">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.5 2.5L2.5 9.16667L8.33333 11.6667M17.5 2.5L10.8333 17.5L8.33333 11.6667M17.5 2.5L8.33333 11.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+            <p class="disclaimer">Powered by Backend Proxy • All keys secured in .env</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
